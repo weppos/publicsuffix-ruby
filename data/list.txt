@@ -702,10 +702,13 @@ bv
 // bw : https://nic.net.bw/bw-name-structure
 bw
 ac.bw
+agric.bw
 co.bw
 gov.bw
+me.bw
 net.bw
 org.bw
+shop.bw
 
 // by : https://www.iana.org/domains/root/db/by.html
 // http://tld.by/rules_2006_en.html
@@ -11304,6 +11307,10 @@ adobeioruntime.net
 // Submitted by Gavin Brown <gavin.brown@centralnic.com>
 africa.com
 
+// agental : https://agental.io
+// Submitted by agental <squad@agental.io>
+agental.site
+
 // AgentbaseAI Inc. : https://assistant-ui.com
 // Submitted by Simon Farshid <security@assistant-ui.com>
 *.auiusercontent.com
@@ -11320,6 +11327,10 @@ beep.pl
 // Submitted by Aiven Security Team <security+appdomains@aiven.io>
 aiven.app
 *.aivencloud.com
+
+// AiWebInfra : https://aiwebinfra.com
+// Submitted by AiWebInfra <support@aiwebinfra.com>
+aiwebinfra.app
 
 // Akamai : https://www.akamai.com/
 // Submitted by Akamai Team <publicsuffixlist@akamai.com>
@@ -12595,6 +12606,10 @@ square.site
 // Submitted by Joshua Weiss <admin.engineering@bluebite.com>
 bluebite.io
 
+// Bonto : https://bonto.dev
+// Submitted by Sidequest Ltd <bonto@sidequestvr.com>
+bonto.page
+
 // Boomla : https://boomla.com
 // Submitted by Tibor Halter <thalter@boomla.com>
 boomla.net
@@ -13536,6 +13551,10 @@ objects.lp.dev
 // Submitted by Marcel Daus <cloudops@encoway.de>
 eu.encoway.cloud
 
+// Entry : https://entry.fyi/
+// Submitted by Francis Luz <hello@entry.fyi>
+entrypages.net
+
 // EU.org : https://eu.org/
 // Submitted by Pierre Beyssac <hostmaster@eu.org>
 eu.org
@@ -13838,6 +13857,10 @@ xyz.ci
 // Submitted by Cadence <contact@freemyip.com>
 freemyip.com
 
+// Fresha : https://www.fresha.com
+// Submitted by Fresha Security <security@fresha.com>
+freshasite.com
+
 // Frusky MEDIA&PR : https://www.frusky.de
 // Submitted by Victor Pupynin <hallo@frusky.de>
 *.frusky.de
@@ -13849,6 +13872,10 @@ wien.funkfeuer.at
 // FurryBox : https://www.furry.box
 // Submitted by Aether <furry@org.digital>
 xwx.me
+
+// FuseBase : https://thefusebase.com/
+// Submitted by FuseBase <contact@thefusebase.com>
+fusebase.site
 
 // Future Versatile Group. : https://www.fvg-on.net/
 // T.Kabu <webmaster@fvg-on.net>
@@ -14258,6 +14285,11 @@ plc.ng
 // Submitted by Valentinas Cirba <domains@hostinger.com>
 hstgr.cloud
 
+// Hostney : https://www.hostney.com
+// Submitted by Gabor Leszlauer <hostmaster@hostney.com>
+hostney.app
+hostney.cloud
+
 // HostyHosting : https://hostyhosting.com
 hostyhosting.io
 
@@ -14324,6 +14356,10 @@ oninferno.net
 // info.cx : http://info.cx
 // Submitted by June Slater <whois@igloo.to>
 info.cx
+
+// Infusion : https://infusion.cloud
+// Submitted by Ana Pessoa <suporte@infusion.cloud>
+infusion-ai.cloud
 
 // Interlegis : http://www.interlegis.leg.br
 // Submitted by Gabriel Ferreira <registrobr@interlegis.leg.br>
@@ -14596,6 +14632,10 @@ krellian.net
 // Abuse reports to <registry@kv-gmbh.de>
 co.de
 
+// Lambforge : https://lambforge.com
+// Submitted by Kristiyan Tachev <security@lambforge.com>
+lambforge.app
+
 // Laravel Holdings, Inc. : https://laravel.com
 // Submitted by André Valentin & James Brooks <security@laravel.com>
 shiptoday.app
@@ -14620,10 +14660,6 @@ svn-repos.de
 leadpages.co
 lpages.co
 lpusercontent.com
-
-// Leapcell : https://leapcell.io/
-// Submitted by Leapcell Team <support@leapcell.io>
-leapcell.app
 
 // Liara : https://liara.ir
 // Submitted by Amirhossein Badinloo <info@liara.ir>
@@ -14844,6 +14880,11 @@ custom.metacentrum.cz
 flt.cloud.muni.cz
 usr.cloud.muni.cz
 
+// MetaGPT LLC : https://atoms.dev/
+// Submitted by Atoms IT <it@fuzhi.ai>
+atoms.world
+pub.atoms.world
+
 // Meteor Development Group : https://www.meteor.com/hosting
 // Submitted by Pierre Carrier <pierre@meteor.com>
 meteorapp.com
@@ -15025,6 +15066,10 @@ pp.ru
 // MyOwn srl : https://www.myown.eu/
 // Submitted by Stephane Bouvard <support@myown.eu>
 my.be
+
+// Mythex : https://mythex.ai
+// Submitted by Mythex Support <support@mythex.ai>
+mythex.app
 
 // Mythic Beasts : https://www.mythic-beasts.com
 // Submitted by Paul Cammish <kelduum@mythic-beasts.com>
@@ -15342,8 +15387,9 @@ omgs.page
 omg.lol
 
 // Omnibond Systems, LLC. : https://www.omnibond.com
-// Submitted by Cole Estep <cole@omnibond.com>
+// Submitted by Omnibond Support <support@omnibond.com>
 cloudycluster.net
+eureka.zone
 
 // OmniWe Limited : https://omniwe.com
 // Submitted by Vicary Archangel <vicary@omniwe.com>
@@ -15500,6 +15546,10 @@ mypep.link
 // Submitted by Alec Xiang <security@perplexity.ai>
 pplx.app
 
+// Phron : https://phron.net
+// Submitted by Phron Security <security@phron.net>
+phronusercontent.com
+
 // Ping Identity : https://www.pingidentity.com
 // Submitted by Ping Identity <security@pingidentity.com>
 forgeblocks.com
@@ -15596,6 +15646,12 @@ e.id
 chirurgiens-dentistes-en-france.fr
 byen.site
 
+// PublicFreeSuffix : https://publicfreesuffix.org
+// Submitted by Ethan Walker <contact@fs5.net>
+fs.kg
+bg5.net
+is-a.si
+
 // PublicZone : https://publiczone.org/
 // Submitted by PublicZone NOC Team <noc@publiczone.org>
 nyc.mn
@@ -15610,6 +15666,10 @@ pubtls.org
 puter.app
 puter.site
 puter.work
+
+// Pymaia : https://pymaia.com
+// Submitted by Martin <info@pymaia.com>
+pymaia.app
 
 // PythonAnywhere LLP : https://www.pythonanywhere.com
 // Submitted by Giles Thomas <giles@pythonanywhere.com>
@@ -15725,6 +15785,10 @@ reliantlabs.dev
 sites.reliantlabs.dev
 reliantpreview.dev
 
+// Relume : https://www.relume.ai/
+// Submitted by Relume Security Team <security@relume.ai>
+relumesite.ai
+
 // Render : https://render.com
 // Submitted by Anurag Goel <dev@render.com>
 onrender.com
@@ -15783,6 +15847,11 @@ rocky.page
 rub.de
 ruhr-uni-bochum.de
 io.noc.ruhr-uni-bochum.de
+
+// Runable : https://runable.com/
+// Submitted by Omkar <support@runable.com>
+runable.site
+runable.tech
 
 // Rusnames Limited : http://rusnames.ru/
 // Submitted by Sergey Zotov <admin@rusnames.ru>
@@ -16112,6 +16181,10 @@ streamlitapp.com
 // Submitted by Ian Streeter <ian@snowplowanalytics.com>
 try-snowplow.com
 
+// Softr : https://www.softr.io/
+// Submitted by Softr Support <support@softr.io>
+softr.app
+
 // Software Consulting Michal Zalewski : https://www.mafelo.com
 // Submitted by Michal Zalewski <security@mafelo.com>
 mafelo.net
@@ -16159,6 +16232,10 @@ spawnbase.app
 // SpeedPartner GmbH : https://www.speedpartner.de/
 // Submitted by Stefan Neufeind <info@speedpartner.de>
 customer.speedpartner.de
+
+// Spheron : https://www.spheron.ai
+// Submitted by Spheron Team <info@spheron.ai>
+spheron.live
 
 // Spreadshop (sprd.net AG) : https://www.spreadshop.com/
 // Submitted by Martin Breest <security@spreadshop.com>
@@ -16212,6 +16289,10 @@ indevs.in
 musician.io
 novecore.site
 
+// Static.run : https://static.run
+// Submitted by Static.run <security@static.run>
+staticrun.app
+
 // statichost.eu : https://www.statichost.eu
 // Submitted by Eric Selin <admin@statichost.eu>
 statichost.page
@@ -16249,6 +16330,10 @@ vps-host.net
 atl.jelastic.vps-host.net
 njs.jelastic.vps-host.net
 ric.jelastic.vps-host.net
+
+// Strawberry Browser Inc. : https://strawberrybrowser.com/
+// Submitted by Hannes Fant <security@strawberrybrowser.com>
+strw.app
 
 // Streak : https://streak.com
 // Submitted by Blake Kadatz <eng@streak.com>
@@ -16363,6 +16448,10 @@ telebit.io
 // Teleport : https://goteleport.com
 // Submitted by Rob Picard <security@goteleport.com>
 teleport.sh
+
+// TerraMaster : https://www.terra-master.com/
+// Submitted by TerraMaster Team <psl@terra-master.com>
+tnas.online
 
 // Terramind.com, Inc. : https://terramind.com
 // Submitted by Terramind Sites <sites@terramind.com>
@@ -16651,6 +16740,10 @@ localcert.net
 windsurf.app
 windsurf.build
 
+// Wirechunk, Inc. : https://wirechunk.com/
+// Submitted by Wirechunk Support <support@wirechunk.com>
+wirechunk.site
+
 // WirelessCar : https://wirelesscar.com
 // Submitted by Martin Lindberg <drive-platform@wirelesscar.com>
 drive-platform.com
@@ -16705,6 +16798,12 @@ js.wpenginepowered.com
 // Submitted by Julian Uphoff <publicsuffixlist@xenoncloud.net>
 *.xenonconnect.de
 half.host
+
+// xPort : https://xport.dev
+// Submitted by Sascha Klein <security@xport.dev>
+xport.free
+xport.host
+xport.sh
 
 // XS4ALL Internet bv : https://www.xs4all.nl/
 // Submitted by Daniel Mostertman <unixbeheer+publicsuffix@xs4all.net>

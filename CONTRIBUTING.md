@@ -9,65 +9,15 @@ Thank you for your interest in contributing to PublicSuffix for Ruby!
 3. Create a branch: `git checkout -b feature/your-feature`
 4. Make your changes
 5. Run tests: `rake test`
-6. Commit using Conventional Commits format (see below)
+6. Commit your changes
 7. Push and create a pull request
 
-## Commit Message Guidelines
+## Commit Messages
 
-We follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages, with a capitalized description. Use the project-specific conventions below.
-
-### Format
-
-```text
-<type>(<scope>): <description>
-
-[optional body]
-
-[optional footer(s)]
-```
-
-### Type
-
-- **feat**: A new feature
-- **fix**: A bug fix
-- **chore**: Other changes that don't modify src or test files
-- **docs**: Documentation only changes
-- **style**: Code style changes (formatting, etc.)
-- **refactor**: Code change that neither fixes a bug nor adds a feature
-- **perf**: Performance improvement
-- **test**: Adding or updating tests
-- **build**: Changes to build system or external dependencies
-- **ci**: Changes to CI configuration files and scripts
-
-### Scope
-
-- **parser**: List parsing and rule handling
-- **domain**: Domain parsing and validation
-- **list**: List management and operations
-- **rule**: Rule definitions and matching
-
-### Examples
-
-```bash
-feat(parser): Add support for wildcard exceptions
-
-fix(domain): Handle FQDN trailing dots correctly
-
-docs: Update usage examples in README
-
-refactor(list): Simplify rule lookup logic
-```
-
-### Breaking Changes
-
-Add `BREAKING CHANGE:` in the footer:
-
-```
-feat(domain): Change parse return type
-
-BREAKING CHANGE: Domain#parse now returns nil for invalid domains instead of raising.
-Update code to check for nil returns.
-```
+- Write the subject line in the imperative and capitalize it. Do not add a trailing period.
+- Keep the subject line short. About 50 characters is a good target.
+- Add a body when the change needs context. Explain why you make the change.
+- Reference a related issue in the body.
 
 ## Changelog
 
@@ -95,9 +45,8 @@ rake test TEST=test/domain_test.rb  # Run specific test file
 1. Update documentation for API changes
 2. Add tests for new features or bug fixes
 3. Ensure all tests pass: `rake test`
-4. Use Conventional Commits format
-5. Provide clear PR description with context
-6. Reference related issues if applicable
+4. Provide clear PR description with context
+5. Reference related issues if applicable
 
 ## Code Style
 

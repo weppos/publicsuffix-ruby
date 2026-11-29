@@ -16,7 +16,7 @@ PublicSuffix for Ruby is a Ruby domain name parser based on the Public Suffix Li
 ## Key Documentation
 
 - **[README.md](README.md)** - Library overview, features, usage examples, and API reference
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** - Contribution guidelines, commit format, testing approach
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** - Contribution guidelines, testing approach
 - **[Public Suffix List](https://publicsuffix.org/)** - Official Public Suffix List documentation
 - **[RubyDoc](https://rubydoc.info/gems/public_suffix)** - API documentation
 
@@ -24,7 +24,6 @@ PublicSuffix for Ruby is a Ruby domain name parser based on the Public Suffix Li
 
 ### Code Style Notes
 
-- Use Conventional Commits format (see [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-guidelines))
 - Follow Ruby community style guidelines
 - Do not include AI attribution in commit messages or code comments
 - Tests are mandatory for all changes
