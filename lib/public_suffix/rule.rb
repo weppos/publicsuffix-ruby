@@ -251,6 +251,19 @@ module PublicSuffix
         value == "" ? STAR : STAR + DOT + value
       end
 
+      # Checks if this rule matches +name+.
+      #
+      # The wildcard label needs one label of the name, so the value alone
+      # does not match.
+      #
+      # @param  name [String] the domain name to check
+      # @return [Boolean]
+      def match?(name)
+        return super if value == ""
+
+        name.end_with?(DOT + value)
+      end
+
       # dot-split rule value and returns all rule parts
       # in the order they appear in the value.
       #
