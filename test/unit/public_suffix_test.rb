@@ -15,7 +15,7 @@ class PublicSuffixTest < Minitest::Test
   end
 
   def test_private_domains_disable
-    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH)
+    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH, encoding: Encoding::UTF_8)
     PublicSuffix::List.default = PublicSuffix::List.parse(data, private_domains: false)
     domain = PublicSuffix.parse("www.example.blogspot.com")
 
