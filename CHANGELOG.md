@@ -8,6 +8,7 @@
 - Fixed quadratic lookup cost in `PublicSuffix::List#select` for a name with very many labels (#268). Thanks @elliotwutingfeng, @g4lb
 - Read default list data as UTF-8 to avoid `Encoding::CompatibilityError` when locale is not set to UTF-8 (#118).
 - Fixed rule patterns to match the whole name instead of one line (#592). A name that contains a line feed now matches no rule, so `domain` returns `nil` and `valid?` returns `false`.
+- `PublicSuffix::Rule::Base#decompose` reads a rule value as literal text. A value that holds a regular expression metacharacter, such as `co+m`, matched a name that the value does not equal.
 
 ### Changed
 
