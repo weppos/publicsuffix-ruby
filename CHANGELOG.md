@@ -11,6 +11,7 @@
 - `PublicSuffix.parse`, `.valid?` and `.domain` convert the name to UTF-8 before the rule lookup. A name that carried another encoding matched the ASCII-only rules alone, and the library returned a public suffix as the registrable domain (#593).
 - `PublicSuffix.domain` no longer raises `Encoding::CompatibilityError`. A name that does not hold valid UTF-8 is invalid (#593).
 - A rule value converts to UTF-8. A list that `PublicSuffix::List.parse` reads from byte content now matches a name in any encoding (#593).
+- `PublicSuffix::Rule::Base#decompose` reads a rule value as literal text. A value that holds a regular expression metacharacter, such as `co+m`, matched a name that the value does not equal.
 
 ### Changed
 

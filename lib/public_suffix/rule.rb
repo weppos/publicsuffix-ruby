@@ -191,7 +191,14 @@ module PublicSuffix
       #
       # @return [String]
       def suffix_pattern
-        parts.join('\.')
+        @suffix_pattern ||= escaped_parts.join('\.')
+      end
+
+      # A rule value is literal text, so each part matches its own characters.
+      #
+      # @return [Array<String>]
+      def escaped_parts
+        parts.map { |part| Regexp.escape(part) }
       end
 
     end
@@ -258,7 +265,7 @@ module PublicSuffix
       #
       # @return [String]
       def suffix_pattern
-        ([".*?"] + parts).join('\.')
+        @suffix_pattern ||= ([".*?"] + escaped_parts).join('\.')
       end
 
     end
