@@ -253,10 +253,8 @@ module PublicSuffix
 
       # Checks if this rule matches +name+.
       #
-      # Unlike {Base#match?}, an exact match against +value+ is not enough,
-      # because the wildcard label requires an additional leading label
-      # to be present in +name+. For example, "*.com" doesn't match "com",
-      # only names with at least one label before it (e.g. "example.com").
+      # The wildcard label needs one label of the name, so the value alone
+      # does not match.
       #
       # @param  name [String] the domain name to check
       # @return [Boolean]

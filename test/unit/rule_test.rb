@@ -259,8 +259,6 @@ class PublicSuffix::RuleWildcardTest < Minitest::Test
   end
 
   def test_match
-    # the wildcard label requires an extra leading label in the input,
-    # so the rule's own value alone must not match
     [
       ["uk", false],
       ["google.uk", true],
