@@ -265,6 +265,7 @@ class PublicSuffix::RuleWildcardTest < Minitest::Test
       ["uk", false],
       ["google.uk", true],
       ["foo.google.uk", true],
+      ["google.org.", false],
     ].each do |input, expected|
       assert_equal expected, @klass.build("*.uk").match?(input)
     end

@@ -263,7 +263,7 @@ module PublicSuffix
       def match?(name)
         return super if value == ""
 
-        name.chomp(value).end_with?(DOT)
+        name.end_with?(DOT + value)
       end
 
       # dot-split rule value and returns all rule parts
