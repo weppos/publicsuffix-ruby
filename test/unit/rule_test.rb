@@ -60,13 +60,21 @@ class PublicSuffix::RuleBaseTest < Minitest::Test
   end
 
 
+  def test_initialize_with_a_byte_string
+    rule = @klass.new(value: "\u516C\u53F8.cn".b)
+
+    assert_equal "\u516C\u53F8.cn", rule.value
+    assert_equal Encoding::UTF_8, rule.value.encoding
+  end
+
+
   def test_equality_with_self
     rule = PublicSuffix::Rule::Base.new(value: "foo")
 
     assert rule.eql?(rule)
   end
 
-  # rubocop:disable Style/SingleLineMethods
+  # rubocop:disable-next Style/SingleLineMethods
   def test_equality_with_internals
     assert_equal @klass.new(value: "foo"), @klass.new(value: "foo")
     refute_equal @klass.new(value: "foo"), @klass.new(value: "bar")
@@ -74,7 +82,6 @@ class PublicSuffix::RuleBaseTest < Minitest::Test
     refute_equal @klass.new(value: "foo"), PublicSuffix::Rule::Test.new(value: "bar")
     refute_equal @klass.new(value: "foo"), Class.new { def name; foo; end }.new
   end
-  # rubocop:enable Style/SingleLineMethods
 
   def test_match_standard
     [
@@ -178,6 +185,12 @@ class PublicSuffix::RuleNormalTest < Minitest::Test
     assert_equal [nil, nil], @klass.build("com").decompose("com")
     assert_equal %w[example com], @klass.build("com").decompose("example.com")
     assert_equal %w[foo.example com], @klass.build("com").decompose("foo.example.com")
+    assert_equal [nil, nil], @klass.build("com").decompose("example.com\nfoo.com")
+  end
+
+  def test_decompose_with_a_metacharacter_in_the_value
+    assert_equal [nil, nil], @klass.build("co+m").decompose("example.coom")
+    assert_equal %w[example co+m], @klass.build("co+m").decompose("example.co+m")
   end
 
 end
@@ -213,6 +226,7 @@ class PublicSuffix::RuleExceptionTest < Minitest::Test
     assert_equal [nil, nil], @klass.build("!british-library.uk").decompose("uk")
     assert_equal %w[british-library uk], @klass.build("!british-library.uk").decompose("british-library.uk")
     assert_equal %w[foo.british-library uk], @klass.build("!british-library.uk").decompose("foo.british-library.uk")
+    assert_equal [nil, nil], @klass.build("!british-library.uk").decompose("british-library.uk\nfoo.uk")
   end
 
 end
@@ -260,6 +274,12 @@ class PublicSuffix::RuleWildcardTest < Minitest::Test
     assert_equal [nil, nil], @klass.build("*.do").decompose("nic.do")
     assert_equal %w[google co.uk], @klass.build("*.uk").decompose("google.co.uk")
     assert_equal %w[foo.google co.uk], @klass.build("*.uk").decompose("foo.google.co.uk")
+    assert_equal [nil, nil], @klass.build("*.uk").decompose("google.co.uk\nfoo.co.uk")
+  end
+
+  def test_decompose_with_a_metacharacter_in_the_value
+    assert_equal [nil, nil], @klass.build("*.co+m").decompose("a.b.coom")
+    assert_equal %w[a b.co+m], @klass.build("*.co+m").decompose("a.b.co+m")
   end
 
 end

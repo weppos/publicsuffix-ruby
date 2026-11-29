@@ -15,7 +15,7 @@ class PublicSuffixTest < Minitest::Test
   end
 
   def test_private_domains_disable
-    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH)
+    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH, encoding: Encoding::UTF_8)
     PublicSuffix::List.default = PublicSuffix::List.parse(data, private_domains: false)
     domain = PublicSuffix.parse("www.example.blogspot.com")
 
@@ -115,15 +115,20 @@ class PublicSuffixTest < Minitest::Test
 
 
   def test_self_valid
-    assert  PublicSuffix.valid?("google.com")
-    assert  PublicSuffix.valid?("www.google.com")
-    assert  PublicSuffix.valid?("google.co.uk")
-    assert  PublicSuffix.valid?("www.google.co.uk")
+    assert PublicSuffix.valid?("google.com")
+    assert PublicSuffix.valid?("www.google.com")
+    assert PublicSuffix.valid?("google.co.uk")
+    assert PublicSuffix.valid?("www.google.co.uk")
   end
 
   def test_self_valid_with_notlisted_name
-    assert  PublicSuffix.valid?("google.tldnotlisted")
-    assert  PublicSuffix.valid?("www.google.tldnotlisted")
+    assert PublicSuffix.valid?("google.tldnotlisted")
+    assert PublicSuffix.valid?("www.google.tldnotlisted")
+  end
+
+  def test_self_valid_with_interior_newline
+    refute PublicSuffix.valid?("example.com\nfoo.com")
+    refute PublicSuffix.valid?("example.co.uk\nfoo.co.uk")
   end
 
 
@@ -147,6 +152,47 @@ class PublicSuffixTest < Minitest::Test
     assert_nil PublicSuffix.domain(".com")
   end
 
+  def test_self_domain_with_interior_newline
+    assert_nil PublicSuffix.domain("example.com\nfoo.com")
+    assert_nil PublicSuffix.domain("example.co.uk\nfoo.co.uk")
+  end
+
+
+  def test_self_valid_with_a_byte_string
+    assert PublicSuffix.valid?("evil.\u516C\u53F8.cn".b)
+    refute PublicSuffix.valid?("\u516C\u53F8.cn".b)
+  end
+
+  def test_self_domain_with_a_byte_string
+    name = "evil.\u516C\u53F8.cn"
+
+    assert_equal name, PublicSuffix.domain(name.b)
+    assert_equal "google.co.uk", PublicSuffix.domain("www.google.co.uk".b)
+  end
+
+  def test_self_domain_with_a_list_parsed_from_a_byte_string
+    list = PublicSuffix::List.parse("\u516C\u53F8.cn".b)
+    name = "evil.\u516C\u53F8.cn"
+
+    assert_equal name, PublicSuffix.domain(name, list: list)
+    assert_equal name, PublicSuffix.domain(name.b, list: list)
+  end
+
+  def test_self_domain_with_another_encoding
+    assert_equal "google.co.uk", PublicSuffix.domain("www.google.co.uk".encode("UTF-16LE"))
+  end
+
+  def test_self_domain_with_an_invalid_encoding
+    assert_nil PublicSuffix.domain("www.google.co.uk\xFF".dup.force_encoding("UTF-8"))
+  end
+
+  def test_self_parse_with_an_invalid_encoding
+    error = assert_raises(PublicSuffix::DomainInvalid) do
+      PublicSuffix.parse("www.google.co.uk\xFF".dup.force_encoding("UTF-8"))
+    end
+
+    assert_match(/UTF-8/, error.message)
+  end
 
   def test_self_normalize
     [
@@ -194,6 +240,36 @@ class PublicSuffixTest < Minitest::Test
 
       assert_instance_of PublicSuffix::DomainInvalid, error
       assert_match "Name starts with a dot", error.message
+    end
+  end
+
+  def test_normalize_with_a_byte_string
+    name = "evil.\u516C\u53F8.cn"
+    normalized = PublicSuffix.normalize(name.b)
+
+    assert_equal name, normalized
+    assert_equal Encoding::UTF_8, normalized.encoding
+  end
+
+  def test_normalize_with_another_encoding
+    [
+      ["example.com".encode("UTF-16LE"), "example.com"],
+      ["example.com".encode("US-ASCII"), "example.com"],
+      ["caf\u00E9.example.com".encode("ISO-8859-1"), "caf\u00E9.example.com"],
+    ].each do |input, output|
+      assert_equal output, PublicSuffix.normalize(input)
+    end
+  end
+
+  def test_normalize_with_an_invalid_encoding
+    [
+      "example.com\xFF".dup.force_encoding("UTF-8"),
+      "example.com\xFF".dup.force_encoding("BINARY"),
+    ].each do |input|
+      error = PublicSuffix.normalize(input)
+
+      assert_instance_of PublicSuffix::DomainInvalid, error
+      assert_equal "Name is not valid UTF-8", error.message
     end
   end
 

@@ -9,9 +9,9 @@ class PslTest < Minitest::Test
 
   ROOT = File.expand_path("..", __dir__)
 
-  # rubocop:disable Security/Eval
+  # rubocop:disable-next Security/Eval
   def self.tests
-    File.readlines(File.join(ROOT, "test/tests.txt")).map do |line|
+    File.readlines(File.join(ROOT, "test/tests.txt"), encoding: Encoding::UTF_8).map do |line|
       line = line.strip
       next if line.empty?
       next if line.start_with?("//")
@@ -27,12 +27,11 @@ class PslTest < Minitest::Test
       [input, output]
     end
   end
-  # rubocop:enable Security/Eval
 
 
   def test_valid
     # Parse the PSL and run the tests
-    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH)
+    data = File.read(PublicSuffix::List::DEFAULT_LIST_PATH, encoding: Encoding::UTF_8)
     PublicSuffix::List.default = PublicSuffix::List.parse(data)
 
     failures = []

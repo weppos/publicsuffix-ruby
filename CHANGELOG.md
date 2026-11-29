@@ -5,7 +5,17 @@
 
 ### Fixed
 
+- Fixed quadratic lookup cost in `PublicSuffix::List#select` for a name with very many labels (#268). Thanks @elliotwutingfeng, @g4lb
 - Read default list data as UTF-8 to avoid `Encoding::CompatibilityError` when locale is not set to UTF-8 (#118).
+- Fixed rule patterns to match the whole name instead of one line (#592). A name that contains a line feed now matches no rule, so `domain` returns `nil` and `valid?` returns `false`.
+- `PublicSuffix.parse`, `.valid?` and `.domain` convert the name to UTF-8 before the rule lookup. A name that carried another encoding matched the ASCII-only rules alone, and the library returned a public suffix as the registrable domain (#593).
+- `PublicSuffix.domain` no longer raises `Encoding::CompatibilityError`. A name that does not hold valid UTF-8 is invalid (#593).
+- A rule value converts to UTF-8. A list that `PublicSuffix::List.parse` reads from byte content now matches a name in any encoding (#593).
+- `PublicSuffix::Rule::Base#decompose` reads a rule value as literal text. A value that holds a regular expression metacharacter, such as `co+m`, matched a name that the value does not equal.
+
+### Changed
+
+- Updated definitions.
 
 
 ## 7.0.5 - 2026-03-03
@@ -33,7 +43,7 @@
 
 ### Changed
 
-- Excluded symlinks and unnecessary files from gem packaging. On Windows symlinks cannot be created without Administrator privileges or with developer mode enabled #496.
+- Excluded symlinks and unnecessary files from gem packaging. On Windows symlinks cannot be created without Administrator privileges or with developer mode enabled (#496).
 
 
 ## 7.0.1 - 2026-01-03
@@ -99,7 +109,7 @@ No significant changes. Releasing a mini version to address 5.1.0 release with m
 
 ### Changed
 
-- Reduced .gem file size #258. (Thanks @ybiquitous)
+- Reduced .gem file size (#258). Thanks @ybiquitous
 - Updated definitions.
 
 
@@ -136,7 +146,7 @@ No significant changes. Releasing a mini version to address 5.1.0 release with m
 
 ### Fixed
 
-- Fixed YARD rake task #179
+- Fixed YARD rake task (#179)
 
 ### Changed
 
@@ -168,7 +178,7 @@ No significant changes. Releasing a mini version to address 5.1.0 release with m
 
 ### Fixed
 
-- Fixed 2.7 deprecations and warnings #167. (Thanks @BrianHawley)
+- Fixed 2.7 deprecations and warnings (#167). Thanks @BrianHawley
 
 
 ## 4.0.2 - 2019-12-27
@@ -199,7 +209,7 @@ IMPORTANT: 3.x is the latest version compatible with Ruby 2.1 and Ruby 2.2.
 ### Changed
 
 - Updated definitions.
-- Rolled back support for Ruby 2.3 #161, #162
+- Rolled back support for Ruby 2.3 (#161, #162)
 
 
 ## 3.1.0 - 2019-05-27
@@ -230,7 +240,7 @@ IMPORTANT: 3.x is the latest version compatible with Ruby 2.1 and Ruby 2.2.
 ### Changed
 
 - Updated definitions.
-- Improve performance and avoid allocation #146. (Thanks @robholland)
+- Improve performance and avoid allocation (#146). Thanks @robholland
 
 
 ## 3.0.0 - 2017-08-04
@@ -255,14 +265,14 @@ For this reason, several public methods that are no longer applicable have been 
 ### Changed
 
 - Updated definitions.
-- Initialization performance improvements #128. (Thanks @casperisfine)
+- Initialization performance improvements (#128). Thanks @casperisfine
 
 
 ## 2.0.4 - 2016-11-07
 
 ### Fixed
 
-- Fixed a bug that caused the GEM to be published with the wrong version number in the gemspec #121.
+- Fixed a bug that caused the GEM to be published with the wrong version number in the gemspec (#121).
 
 ### Changed
 
@@ -299,14 +309,14 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Changed
 
-- Considerable performance improvements #92
+- Considerable performance improvements (#92)
 - Updated definitions.
 - Removed deprecated PublicSuffix::InvalidDomain exception
-- If the suffix is now listed, then the prevaling rule is "*" as defined by the PSL algorithm #91
+- If the suffix is now listed, then the prevaling rule is "*" as defined by the PSL algorithm (#91)
 - Input validation is performed only if you call `PublicSuffix.parse` or `PublicSuffix.list`
 - Input with leading dot is invalid per PSL acceptance tests
 - Removed `private_domains` class-level attribute. It is replaced by the `private_domains: false` option in the list parse method.
-- The default list now assumes you use UTF-8 for reading the input #94,
+- The default list now assumes you use UTF-8 for reading the input (#94),
 
 ### Removed
 
@@ -317,7 +327,7 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Fixed
 
-- Don't duplicate rule indices when creating index #77. (Thanks @ags)
+- Don't duplicate rule indices when creating index (#77). Thanks @ags
 
 ### Changed
 
@@ -335,7 +345,7 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Fixed
 
-- Ignore case for parsing and validating #62
+- Ignore case for parsing and validating (#62)
 
 ### Changed
 
@@ -425,7 +435,7 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Added
 
-- Ability to skip Private Domains #28. (Thanks @rb2k)
+- Ability to skip Private Domains (#28). Thanks @rb2k
 
 ### Changed
 
@@ -443,11 +453,11 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Added
 
-- Allow a custom List on `PublicSuffix.parse` #26. (Thanks @itspriddle)
+- Allow a custom List on `PublicSuffix.parse` (#26). Thanks @itspriddle
 
 ### Fixed
 
-- PublicSuffix.parse and PublicSuffix.valid? crashes when input is nil #20.
+- PublicSuffix.parse and PublicSuffix.valid? crashes when input is nil (#20).
 
 ### Changed
 
@@ -479,7 +489,7 @@ For this reason, several public methods that are no longer applicable have been 
 
 ### Fixed
 
-- #valid? and #parse consider URIs as valid domains #15
+- #valid? and #parse consider URIs as valid domains (#15)
 
 ### Changed
 
@@ -552,26 +562,26 @@ The library is now known as PublicSuffix.
 
 ### Fixed
 
-- The files in the release 0.8.0 have wrong permission 600 and can't be loaded #10.
+- The files in the release 0.8.0 have wrong permission 600 and can't be loaded (#10).
 
 
 ## 0.8.0 - 2010-12-05
 
 ### Added
 
-- Add support for Fully Qualified Domain Names #7
+- Add support for Fully Qualified Domain Names (#7)
 
 ### Changed
 
-- Update public suffix list to d1a5599b49fa 2010-10-25 15:10 +0100 #9
+- Update public suffix list to d1a5599b49fa 2010-10-25 15:10 +0100 (#9)
 
 
 ## 0.7.0 - 2010-10-09
 
 ### Fixed
 
-- RuleList cache is not recreated when a new rule is appended to the list #6
-- PublicSuffixService.valid? should return false if the domain is not defined or not allowed #4, #5
+- RuleList cache is not recreated when a new rule is appended to the list (#6)
+- PublicSuffixService.valid? should return false if the domain is not defined or not allowed (#4, #5)
 
 ### Changed
 
@@ -582,7 +592,7 @@ The library is now known as PublicSuffix.
 
 ### Added
 
-- PublicSuffixService.parse raises DomainNotAllowed when trying to parse a domain name which exists, but is not allowed by the current definition list #3
+- PublicSuffixService.parse raises DomainNotAllowed when trying to parse a domain name which exists, but is not allowed by the current definition list (#3)
 
         PublicSuffixService.parse("nic.do")
         # => PublicSuffixService::DomainNotAllowed
@@ -610,8 +620,8 @@ The library is now known as PublicSuffix.
 
 ### Changed
 
-- Improve documentation for Domain#domain and Domain#subdomain #1.
-- Performance improvements #2.
+- Improve documentation for Domain#domain and Domain#subdomain (#1).
+- Performance improvements (#2).
 
 
 ## 0.4.0 - 2010-05-31
