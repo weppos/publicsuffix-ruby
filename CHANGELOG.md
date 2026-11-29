@@ -1,7 +1,7 @@
 # Changelog
 
 
-## main
+## 7.1.0 - 2026-11-29
 
 ### Fixed
 

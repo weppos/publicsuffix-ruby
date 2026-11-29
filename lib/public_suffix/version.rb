@@ -9,6 +9,6 @@
 module PublicSuffix
 
   # @return [String] the current library version
-  VERSION = "7.0.5"
+  VERSION = "7.1.0"
 
 end
