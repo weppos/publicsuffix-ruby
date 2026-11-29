@@ -5,6 +5,7 @@
 
 ### Fixed
 
+- Fixed quadratic lookup cost in `PublicSuffix::List#select` for a name with very many labels (#268). Thanks @elliotwutingfeng, @g4lb
 - Read default list data as UTF-8 to avoid `Encoding::CompatibilityError` when locale is not set to UTF-8 (#118).
 
 
