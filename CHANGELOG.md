@@ -12,6 +12,7 @@
 - `PublicSuffix.domain` no longer raises `Encoding::CompatibilityError`. A name that does not hold valid UTF-8 is invalid (#593).
 - A rule value converts to UTF-8. A list that `PublicSuffix::List.parse` reads from byte content now matches a name in any encoding (#593).
 - `PublicSuffix::Rule::Base#decompose` reads a rule value as literal text. A value that holds a regular expression metacharacter, such as `co+m`, matched a name that the value does not equal.
+- Fixed `PublicSuffix::Rule::Wildcard#match?` to need one label before the rule value (#549). A wildcard rule matched its own value, so `*.com` matched `com`. It also matched a name that ends with a dot and does not hold the value. Thanks @chatman-media
 
 ### Changed
 
