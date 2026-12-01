@@ -13784,6 +13784,10 @@ app.os.stg.fedoraproject.org
 // Submitted by Koen Van Isterdael <k.vanisterdael@fermax.be>
 mydobiss.com
 
+// Ferrite : https://ferrite.cloud
+// Submitted by Ferrite Security <security@ferrite.run>
+ferrite.run
+
 // FH Muenster : https://www.fh-muenster.de
 // Submitted by Robin Naundorf <r.naundorf@fh-muenster.de>
 fh-muenster.io
@@ -16478,6 +16482,10 @@ reservd.disrec.thingdust.io
 cust.prod.thingdust.io
 cust.testing.thingdust.io
 reservd.testing.thingdust.io
+
+// ThreadedStack : https://threadedstack.com
+// Submitted by Lance Tipton <abuse@threadedstack.com>
+threadedstack.dev
 
 // ticket i/O GmbH : https://ticket.io
 // Submitted by Christian Franke <it@ticket.io>
