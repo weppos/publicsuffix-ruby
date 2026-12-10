@@ -39,17 +39,38 @@ module PublicSuffix
   #
   class List
 
-    DEFAULT_LIST_PATH = File.expand_path("../../data/list.txt", __dir__)
+    DEFAULT_LIST_PATH = File.expand_path("../../data/list.txt", __dir__).freeze
+
+    # Ractor.main? and Ractor-local storage are available since Ruby 3.4.
+    RACTOR_AWARE = Object.const_defined?(:Ractor) && Ractor.respond_to?(:store_if_absent)
+    private_constant :RACTOR_AWARE
 
     # Gets the default rule list.
     #
     # Initializes a new {PublicSuffix::List} parsing the content
     # of {PublicSuffix::List.default_list_content}, if required.
     #
+    # In a non-main Ractor, returns the main Ractor's list when it is shareable
+    # (see +Ractor.make_shareable+), otherwise a list private to the current Ractor.
+    #
     # @return [PublicSuffix::List]
     def self.default(**options)
-      @default ||= parse(File.read(DEFAULT_LIST_PATH, encoding: Encoding::UTF_8), **options)
+      return @default ||= parse_default_list(**options) if !RACTOR_AWARE || Ractor.main?
+
+      shared_default || Ractor.store_if_absent(:public_suffix_default_list) { parse_default_list(**options) }
     end
+
+    def self.shared_default
+      @default
+    rescue Ractor::IsolationError
+      nil # the main Ractor's list is not shareable
+    end
+    private_class_method :shared_default
+
+    def self.parse_default_list(**options)
+      parse(File.read(DEFAULT_LIST_PATH, encoding: Encoding::UTF_8), **options)
+    end
+    private_class_method :parse_default_list
 
     # Sets the default rule list to +value+.
     #
