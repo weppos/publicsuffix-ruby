@@ -12555,6 +12555,10 @@ myfritz.net
 *.awdev.ca
 *.advisor.ws
 
+// Awen : https://www.awen.ai
+// Submitted by Paul-Louis Bautes <security@awen.ai>
+frame.awenusercontent.com
+
 // AZ.pl sp. z.o.o : https://az.pl
 // Submitted by Krzysztof Wolski <krzysztof.wolski@home.eu>
 ecommerce-shop.pl
@@ -12953,9 +12957,13 @@ prod.enter.pro
 // Submitted by James Cowling <security@convex.dev>
 convex.app
 convex.cloud
+ap-southeast-2.convex.cloud
+ca-central-1.convex.cloud
 eu-west-1.convex.cloud
 us-east-1.convex.cloud
 convex.site
+ap-southeast-2.convex.site
+ca-central-1.convex.site
 eu-west-1.convex.site
 us-east-1.convex.site
 
@@ -12990,6 +12998,10 @@ craft.me
 // Craynic, s.r.o. : http://www.craynic.com/
 // Submitted by Ales Krajnik <ales.krajnik@craynic.com>
 realm.cz
+
+// Crescendo Lab : https://agentlab.cresclab.com/
+// Submitted by Crescendo Lab Security <security@agentlab.run>
+hosting.agentlab.run
 
 // CTFd : https://ctfd.io/
 // Submitted by CTFd LLC Support <support@ctfd.io>
@@ -13960,6 +13972,7 @@ wien.funkfeuer.at
 
 // FuseBase : https://thefusebase.com/
 // Submitted by FuseBase <contact@thefusebase.com>
+thefusebase.app
 fusebase.site
 
 // Future Versatile Group. : https://www.fvg-on.net/
@@ -14734,6 +14747,14 @@ lambforge.app
 // Submitted by Luca <publicsuffixlist@lancert.dev>
 lancert.dev
 
+// LangChain, Inc. : https://www.langchain.com
+// Submitted by LangChain Security <security@langchain.dev>
+smithbox.dev
+apac.smithbox.dev
+aws.smithbox.dev
+azure.smithbox.dev
+eu.smithbox.dev
+
 // Laravel Holdings, Inc. : https://laravel.com
 // Submitted by André Valentin & James Brooks <security@laravel.com>
 shiptoday.app
@@ -15173,6 +15194,10 @@ bmoattachments.org
 net.ru
 org.ru
 pp.ru
+
+// Mydoo : https://mydoo.ai
+// Submitted by Mydoo <young@mydoo.ai>
+mydoo.page
 
 // MyOwn srl : https://www.myown.eu/
 // Submitted by Stephane Bouvard <support@myown.eu>
@@ -16758,6 +16783,10 @@ rs.ba
 // Submitted by Marcin <dns@ath.bielsko.pl>
 bielsko.pl
 
+// Unrent : https://unrent.dev
+// Submitted by Unrent <security@mail.unrent.dev>
+unrent.page
+
 // urown.net : https://urown.net
 // Submitted by Hostmaster <hostmaster@urown.net>
 urown.cloud
@@ -17019,6 +17048,10 @@ official.academy
 // Yola : https://www.yola.com/
 // Submitted by Stefano Rivera <stefano@yola.com>
 yolasite.com
+
+// Yumankind OÜ : https://yumankind.com
+// Submitted by Yumankind Security <security@usercontent.me>
+usercontent.me
 
 // Yunamo : https://yunamo.com/
 // Submitted by James <support@yunamo.com>
