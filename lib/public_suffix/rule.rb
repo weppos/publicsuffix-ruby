@@ -163,12 +163,12 @@ module PublicSuffix
       # @param  name [String] the domain name to check
       # @return [Boolean]
       def match?(name)
-        # NOTE: it works because of the assumption there are no
-        # rules like foo.*.com. If the assumption is incorrect,
-        # we need to properly walk the input and skip parts according
-        # to wildcard component.
-        diff = name.chomp(value)
-        diff.empty? || diff.end_with?(DOT)
+        # The name matches when it equals the rule value, or when the value is
+        # the suffix of the name right after a label boundary (a dot). Checking
+        # for the leading dot avoids a partial-label match (e.g. "le.it" against
+        # "example.it") and a false positive for a name that ends with a dot but
+        # does not hold the value (e.g. "com" against "example.net.").
+        name == value || name.end_with?(DOT + value)
       end
 
       # @abstract
