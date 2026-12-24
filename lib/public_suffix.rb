@@ -74,13 +74,14 @@ module PublicSuffix
     if rule.nil?
       raise DomainInvalid, "`#{what}` is not a valid domain"
     end
-    if rule.decompose(what).last.nil?
+
+    left, right = rule.decompose(what)
+    if right.nil?
       raise DomainNotAllowed, "`#{what}` is not allowed according to Registry policy"
     end
-
     # rubocop:enable Style/IfUnlessModifier
 
-    decompose(what, rule)
+    decompose_parts(left, right)
   end
 
   # Checks whether +domain+ is assigned and allowed, without actually parsing it.
@@ -137,8 +138,25 @@ module PublicSuffix
   # @param  list [PublicSuffix::List] The rule list to search, defaults to the default {PublicSuffix::List}
   # @param  ignore_private [Boolean]
   # @return [String]
-  def self.domain(name, **options)
-    parse(name, **options).domain
+  def self.domain(name, list: List.default, default_rule: list.default_rule, ignore_private: false)
+    what = normalize(name)
+    return nil if what.is_a?(DomainInvalid)
+
+    rule = list.find(what, default: default_rule, ignore_private: ignore_private)
+    return nil if rule.nil?
+
+    left, right = rule.decompose(what)
+    return nil if right.nil? || left.empty?
+
+    sld = if left.getbyte(-1) == 46
+            left.split(DOT).last
+          elsif (dot = left.byterindex(DOT))
+            left.byteslice(dot + 1, left.bytesize - dot - 1)
+          else
+            left
+          end
+
+    sld ? "#{sld}.#{right}" : nil
   rescue PublicSuffix::Error
     nil
   end
@@ -148,20 +166,44 @@ module PublicSuffix
 
   def self.decompose(name, rule)
     left, right = rule.decompose(name)
-
-    parts = left.split(DOT)
-    # If we have 0 parts left, there is just a tld and no domain or subdomain
-    # If we have 1 part  left, there is just a tld, domain and not subdomain
-    # If we have 2 parts left, the last part is the domain, the other parts (combined) are the subdomain
-    tld = right
-    sld = parts.empty? ? nil : parts.pop
-    trd = parts.empty? ? nil : parts.join(DOT)
-
-    Domain.new(tld, sld, trd)
+    decompose_parts(left, right)
   end
+
+  def self.decompose_parts(left, right)
+    if left.empty?
+      sld = nil
+      trd = nil
+    elsif left.getbyte(-1) == 46
+      parts = left.split(DOT)
+      sld = parts.empty? ? nil : parts.pop
+      trd = parts.empty? ? nil : parts.join(DOT)
+    elsif (dot = left.byterindex(DOT))
+      trd = left.byteslice(0, dot)
+      sld = left.byteslice(dot + 1, left.bytesize - dot - 1)
+    else
+      sld = left
+      trd = nil
+    end
+
+    Domain.new(right, sld, trd)
+  end
+  private_class_method :decompose_parts
 
   # Pretend we know how to deal with user input.
   def self.normalize(name)
+    if name.is_a?(String) && name.encoding == Encoding::UTF_8 && name.ascii_only?
+      return DomainInvalid.new("Name is blank") if name.empty?
+
+      first_byte = name.getbyte(0)
+      last_byte = name.getbyte(-1)
+      if first_byte > 32 && last_byte > 32 && last_byte != 46 && !name.match?(/[A-Z]/)
+        return DomainInvalid.new("Name starts with a dot") if first_byte == 46
+        return DomainInvalid.new(format("%s is not expected to contain a scheme", name)) if name.include?("://")
+
+        return name
+      end
+    end
+
     name = encode_utf8(name.to_s)
     return DomainInvalid.new("Name is not valid UTF-8") if name.nil?
 

@@ -221,6 +221,25 @@ module PublicSuffix
         @value.split(DOT)
       end
 
+      # Decomposes the domain name according to rule properties.
+      #
+      # @param  domain [#to_s] The domain name to decompose
+      # @return [Array<String, nil>] The array with [trd + sld, tld].
+      def decompose(domain)
+        str = domain.to_s
+        enc = str.encoding
+        return super unless enc.equal?(Encoding::UTF_8) || enc.equal?(Encoding::US_ASCII)
+        return [nil, nil] if str.include?("\n")
+
+        val_bytes = @value.bytesize
+        split_at = str.bytesize - val_bytes - 1
+        if split_at >= 0 && str.getbyte(split_at) == 46 && str.end_with?(@value)
+          [str.byteslice(0, split_at), str.byteslice(split_at + 1, val_bytes)]
+        else
+          [nil, nil]
+        end
+      end
+
     end
 
     # Wildcard represents a wildcard rule (e.g. *.co.uk).
@@ -272,6 +291,34 @@ module PublicSuffix
         @value.split(DOT)
       end
 
+      # Decomposes the domain name according to rule properties.
+      #
+      # @param  domain [#to_s] The domain name to decompose
+      # @return [Array<String, nil>] The array with [trd + sld, tld].
+      def decompose(domain)
+        str = domain.to_s
+        enc = str.encoding
+        return super unless enc.equal?(Encoding::UTF_8) || enc.equal?(Encoding::US_ASCII)
+        return [nil, nil] if str.include?("\n")
+
+        if @value.empty?
+          dot = str.byterindex(DOT)
+          return [nil, nil] unless dot
+
+          return [str.byteslice(0, dot), str.byteslice(dot + 1, str.bytesize - dot - 1)]
+        end
+
+        tail_dot = str.bytesize - @value.bytesize - 1
+        return [nil, nil] unless tail_dot.positive? && str.getbyte(tail_dot) == 46 && str.end_with?(@value)
+
+        offset = tail_dot - 1
+        offset -= 1 while offset.positive? && (str.getbyte(offset) & 0xC0) == 0x80
+        dot = str.byterindex(DOT, offset)
+        return [nil, nil] unless dot
+
+        [str.byteslice(0, dot), str.byteslice(dot + 1, str.bytesize - dot - 1)]
+      end
+
       private
 
       # The wildcard label matches one label of the name.
@@ -314,6 +361,31 @@ module PublicSuffix
         @value.split(DOT)[1..]
       end
 
+      # Decomposes the domain name according to rule properties.
+      #
+      # @param  domain [#to_s] The domain name to decompose
+      # @return [Array<String, nil>] The array with [trd + sld, tld].
+      def decompose(domain)
+        str = domain.to_s
+        enc = str.encoding
+        return super unless enc.equal?(Encoding::UTF_8) || enc.equal?(Encoding::US_ASCII)
+        return [nil, nil] if str.include?("\n")
+
+        first_dot = @value.byteindex(DOT)
+        suffix_bytes = first_dot ? @value.bytesize - first_dot - 1 : 0
+        split_at = str.bytesize - suffix_bytes - 1
+        return [nil, nil] if split_at.negative? || str.getbyte(split_at) != 46
+
+        if suffix_bytes.zero?
+          [str.byteslice(0, split_at), ""]
+        else
+          suffix = @value.byteslice(first_dot + 1, suffix_bytes)
+          return [nil, nil] unless str.end_with?(suffix)
+
+          [str.byteslice(0, split_at), str.byteslice(split_at + 1, suffix_bytes)]
+        end
+      end
+
     end
 
 
@@ -354,7 +426,7 @@ module PublicSuffix
     #
     # @return [PublicSuffix::Rule::Wildcard] The default rule.
     def self.default
-      factory(STAR)
+      @default ||= factory(STAR).tap { |rule| rule.send(:suffix_pattern) }.freeze
     end
 
   end
