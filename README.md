@@ -106,6 +106,26 @@ PublicSuffix.valid?("example.tldnotlisted", default_rule: nil)
 ```
 
 
+## Internationalized domain names
+
+The bundled Public Suffix List uses Unicode labels. If your input contains Punycode labels
+(`xn--`), decode them before calling `PublicSuffix.parse`, `PublicSuffix.valid?`, or
+`PublicSuffix.domain`. For example, using the optional [SimpleIDN](https://github.com/mmriis/simpleidn) gem:
+
+```ruby
+require "public_suffix"
+require "simpleidn"
+
+name = SimpleIDN.to_unicode("www.example.xn--55qx5d.cn")
+# => "www.example.公司.cn"
+PublicSuffix.domain(name)
+# => "example.公司.cn"
+```
+
+Without decoding, the same lookup matches only `cn` and returns `xn--55qx5d.cn` as the domain.
+A successful `valid?` check does not tell you which suffix matched.
+
+
 ## Fully qualified domain names
 
 This library automatically recognizes Fully Qualified Domain Names. A FQDN is a domain name that ends with a trailing dot.

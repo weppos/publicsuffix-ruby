@@ -57,6 +57,7 @@ module PublicSuffix
   #   # => PublicSuffix::DomainInvalid: http://www.google.com is not expected to contain a scheme
   #
   #
+  # @note The default list uses Unicode labels. Decode Punycode labels before calling this method.
   # @param  name [#to_s] The domain name or fully qualified domain name to parse.
   # @param  list [PublicSuffix::List] The rule list to search, defaults to the default {PublicSuffix::List}
   # @param  ignore_private [Boolean]
@@ -117,6 +118,7 @@ module PublicSuffix
   #   # => false
   #
   #
+  # @note The default list uses Unicode labels. Decode Punycode labels before calling this method.
   # @param  name [#to_s] The domain name or fully qualified domain name to validate.
   # @param  ignore_private [Boolean]
   # @return [Boolean]
@@ -133,6 +135,7 @@ module PublicSuffix
   #
   # This method doesn't raise. Instead, it returns nil if the domain is not valid for whatever reason.
   #
+  # @note The default list uses Unicode labels. Decode Punycode labels before calling this method.
   # @param  name [#to_s] The domain name or fully qualified domain name to parse.
   # @param  list [PublicSuffix::List] The rule list to search, defaults to the default {PublicSuffix::List}
   # @param  ignore_private [Boolean]
