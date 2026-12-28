@@ -156,6 +156,18 @@ To manually add a domain to the list:
 PublicSuffix::List.default << PublicSuffix::Rule.factory('onmicrosoft.com')
 ```
 
+## Ractors
+
+On Ruby 3.4 and later, `PublicSuffix` can be used from a non-main Ractor. If the main Ractor has not made `PublicSuffix::List.default` shareable, each Ractor parses its own copy of the default list on first use.
+
+To share one list, make it shareable in the main Ractor. A shareable list is frozen, so `add` and `clear` raise `FrozenError`. Build the list first, then freeze and assign it:
+
+```ruby
+list = PublicSuffix::List.parse(File.read(PublicSuffix::List::DEFAULT_LIST_PATH))
+list << PublicSuffix::Rule.factory('onmicrosoft.com')
+PublicSuffix::List.default = Ractor.make_shareable(list)
+```
+
 ## What is the public suffix list?
 
 The [Public Suffix List](https://publicsuffix.org) is a cross-vendor initiative to provide an accurate list of domain name suffixes.
