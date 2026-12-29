@@ -36,13 +36,14 @@ jobs:
         env:
           MAX_ADDED: 100
           MAX_REMOVED: 25
+          LC_ALL: C
         run: |
           set -o pipefail
-          rules() { grep -vE '^[[:space:]]*(//|$)' | LC_ALL=C sort -u; }
+          rules() { grep -vE '^[[:space:]]*(//|$)' | sort -u; }
           git show HEAD:data/list.txt | rules > "$RUNNER_TEMP/before"
           rules < data/list.txt > "$RUNNER_TEMP/after"
-          added=$(LC_ALL=C comm -13 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
-          removed=$(LC_ALL=C comm -23 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
+          added=$(comm -13 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
+          removed=$(comm -23 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
           echo "Added: $added. Removed: $removed."
           if [ "$added" -le "$MAX_ADDED" ] && [ "$removed" -le "$MAX_REMOVED" ]; then
             echo "within_limits=true" >> "$GITHUB_OUTPUT"
@@ -62,14 +63,13 @@ jobs:
   # GitHub holds the pull request checks of a bot for approval, so the tests run here.
   test:
     needs: update
-    if: needs.update.outputs.number != ''
+    if: needs.update.outputs.number != '' && needs.update.outputs.within_limits == 'true'
     uses: ./.github/workflows/tests.yml
     with:
       ref: ${{ needs.update.outputs.sha }}
 
   merge:
     needs: [update, test]
-    if: needs.update.outputs.within_limits == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -84,7 +84,7 @@ jobs:
         run: gh pr merge "$NUMBER" --squash --match-head-commit "$SHA"
 
   request_review:
-    needs: [update, test, merge]
+    needs: [update, merge]
     if: ${{ !cancelled() && needs.update.outputs.number != '' && needs.merge.result != 'success' }}
     runs-on: ubuntu-latest
     permissions:
