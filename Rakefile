@@ -51,9 +51,9 @@ task :"update-list" do
 
   definition_url = "https://raw.githubusercontent.com/publicsuffix/list/master/public_suffix_list.dat"
 
-  File.open("data/list.txt", "w+") do |f|
-    response = Net::HTTP.get_response(URI.parse(definition_url))
-    response.body
-    f.write(response.body)
-  end
+  response = Net::HTTP.get_response(URI.parse(definition_url))
+  raise "Unexpected response: #{response.code} #{response.message}" unless response.is_a?(Net::HTTPSuccess)
+  raise "Incomplete list: the end marker is missing" unless response.body.include?("===END PRIVATE DOMAINS===")
+
+  File.binwrite("data/list.txt", response.body)
 end
