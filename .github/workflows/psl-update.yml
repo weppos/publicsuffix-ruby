@@ -5,9 +5,22 @@ on:
   schedule:
     - cron: '40 6 * * *'
 
+permissions:
+  contents: read
+
+concurrency:
+  group: psl-update
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      number: ${{ steps.cpr.outputs.pull-request-number }}
+      sha: ${{ steps.cpr.outputs.pull-request-head-sha }}
+      within_limits: ${{ steps.limits.outputs.within_limits }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -18,17 +31,67 @@ jobs:
           bundler-cache: true
       - name: Update PSL
         run: bundle exec rake update-list
+      - name: Check the number of changed rules
+        id: limits
+        env:
+          MAX_ADDED: 100
+          MAX_REMOVED: 25
+        run: |
+          set -o pipefail
+          rules() { grep -vE '^[[:space:]]*(//|$)' | LC_ALL=C sort -u; }
+          git show HEAD:data/list.txt | rules > "$RUNNER_TEMP/before"
+          rules < data/list.txt > "$RUNNER_TEMP/after"
+          added=$(LC_ALL=C comm -13 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
+          removed=$(LC_ALL=C comm -23 "$RUNNER_TEMP/before" "$RUNNER_TEMP/after" | wc -l)
+          echo "Added: $added. Removed: $removed."
+          if [ "$added" -le "$MAX_ADDED" ] && [ "$removed" -le "$MAX_REMOVED" ]; then
+            echo "within_limits=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The update adds $added rules and removes $removed rules. The limits are $MAX_ADDED and $MAX_REMOVED."
+          fi
       - name: Create Pull Request
+        id: cpr
         uses: peter-evans/create-pull-request@v8.1.4
         with:
           title: PSL auto-update
           commit-message: Updated list from source
-          reviewers: weppos
           labels: psl
           add-paths: |
             data/list.txt
-      - name: Check Pull Request
-        if: ${{ steps.cpr.outputs.pull-request-number }}
-        run: |
-          echo "Pull Request Number - ${{ steps.cpr.outputs.pull-request-number }}"
-          echo "Pull Request URL - ${{ steps.cpr.outputs.pull-request-url }}"
+
+  # GitHub holds the pull request checks of a bot for approval, so the tests run here.
+  test:
+    needs: update
+    if: needs.update.outputs.number != ''
+    uses: ./.github/workflows/tests.yml
+    with:
+      ref: ${{ needs.update.outputs.sha }}
+
+  merge:
+    needs: [update, test]
+    if: needs.update.outputs.within_limits == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ needs.update.outputs.number }}
+          SHA: ${{ needs.update.outputs.sha }}
+        run: gh pr merge "$NUMBER" --squash --match-head-commit "$SHA"
+
+  request_review:
+    needs: [update, test, merge]
+    if: ${{ !cancelled() && needs.update.outputs.number != '' && needs.merge.result != 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Request a review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ needs.update.outputs.number }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/requested_reviewers" -f 'reviewers[]=weppos'
