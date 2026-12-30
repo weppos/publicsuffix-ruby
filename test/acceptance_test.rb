@@ -13,6 +13,9 @@ class AcceptanceTest < Minitest::Test
 
     ["parliament.uk",           "parliament.uk",      [nil, "parliament", "uk"]],
     ["foo.parliament.uk",       "parliament.uk",      ["foo", "parliament", "uk"]],
+
+    ["example.公司.cn",         "example.公司.cn",    [nil, "example", "公司.cn"]],
+    ["www.example.公司.cn",     "example.公司.cn",    ["www", "example", "公司.cn"]],
   ].freeze
 
   def test_valid_parsing
@@ -45,6 +48,7 @@ class AcceptanceTest < Minitest::Test
 
   INVALID_CASES = [
     ["nic.er", PublicSuffix::DomainNotAllowed],
+    ["公司.cn", PublicSuffix::DomainNotAllowed],
     [nil, PublicSuffix::DomainInvalid],
     ["", PublicSuffix::DomainInvalid],
     ["  ", PublicSuffix::DomainInvalid],
