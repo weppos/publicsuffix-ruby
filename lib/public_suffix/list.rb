@@ -173,14 +173,66 @@ module PublicSuffix
     #
     # @param  name [#to_s] the hostname
     # @param  default [PublicSuffix::Rule::*] the default rule to return in case no rule matches
+    # @param  ignore_private [Boolean]
     # @return [PublicSuffix::Rule::*]
-    def find(name, default: default_rule, **options)
-      rule = select(name, **options).inject do |l, r|
-        return r if r.instance_of?(Rule::Exception)
+    def find(name, default: default_rule, ignore_private: false)
+      name = name.to_s
+      return default if name.empty?
 
-        l.length > r.length ? l : r
+      enc = name.encoding
+      unless enc.equal?(Encoding::UTF_8) || enc.equal?(Encoding::US_ASCII)
+        rule = select(name, ignore_private: ignore_private).inject do |l, r|
+          return r if r.instance_of?(Rule::Exception)
+
+          l.length > r.length ? l : r
+        end
+        return rule || default
       end
-      rule || default
+
+      end_pos = name.bytesize
+      end_pos -= 1 while end_pos.positive? && name.getbyte(end_pos - 1) == 46
+      return default if end_pos.zero?
+
+      name = name.byteslice(0, end_pos) if end_pos < name.bytesize
+
+      rules = @rules
+      max_parts = @max_rule_size
+      best_entry = nil
+      best_value = nil
+
+      pos = end_pos
+      part_count = 0
+
+      while part_count < max_parts
+        if pos == end_pos
+          dot = name.byterindex(DOT)
+        elsif pos.positive?
+          offset = pos - 1
+          offset -= 1 while offset.positive? && (name.getbyte(offset) & 0xC0) == 0x80
+          dot = name.byterindex(DOT, offset)
+        else
+          dot = nil
+        end
+        start = dot ? dot + 1 : 0
+        query = start.zero? ? name : name.byteslice(start, end_pos - start)
+
+        match = rules[query]
+        if match && (!ignore_private || !match.private)
+          return entry_to_rule(match, query) if match.type == Rule::Exception
+
+          if best_entry.nil? || match.length >= best_entry.length
+            best_entry = match
+            best_value = query
+          end
+        end
+
+        break unless dot
+
+        pos = dot
+        part_count += 1
+      end
+
+      best_entry ? entry_to_rule(best_entry, best_value) : default
     end
 
     # Selects all the rules matching given hostame.

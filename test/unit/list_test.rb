@@ -133,6 +133,15 @@ LIST
     assert_equal PublicSuffix::Rule.factory("blogspot.com", private: true), list.find("foo.blogspot.com")
   end
 
+  def test_find_trailing_dots_and_utf8
+    list = build_test_list
+
+    assert_equal PublicSuffix::Rule.factory("com"), list.find("example.com.")
+    assert_equal PublicSuffix::Rule.factory("*"), list.find("...")
+    assert_equal PublicSuffix::Rule.factory("com"), list.find("食狮.com")
+    assert_equal PublicSuffix::Rule.factory("com"), list.find("www.食狮.com")
+  end
+
   def test_select
     assert_equal 2, list.send(:select, "british-library.uk").size
   end

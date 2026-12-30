@@ -62,8 +62,10 @@ module PublicSuffix
     #   PublicSuffix::Domain.new("com", "example", "wwww")
     #   # => #<PublicSuffix::Domain @tld="com", @trd=nil, @sld="example">
     #
-    def initialize(*args)
-      @tld, @sld, @trd = args
+    def initialize(tld = nil, sld = nil, trd = nil)
+      @tld = tld
+      @sld = sld
+      @trd = trd
       yield(self) if block_given?
     end
 
@@ -103,7 +105,15 @@ module PublicSuffix
     #   # => "www.google.com"
     #
     def name
-      [@trd, @sld, @tld].compact.join(DOT)
+      if @trd && @sld && @tld
+        "#{@trd}.#{@sld}.#{@tld}"
+      elsif @sld && @tld && !@trd
+        "#{@sld}.#{@tld}"
+      elsif @tld && !@sld && !@trd
+        @tld.to_s
+      else
+        [@trd, @sld, @tld].compact.join(DOT)
+      end
     end
 
     # Returns a domain-like representation of this object
@@ -135,7 +145,7 @@ module PublicSuffix
     #
     # @return [String]
     def domain
-      [@sld, @tld].join(DOT) if domain?
+      "#{@sld}.#{@tld}" if domain?
     end
 
     # Returns a subdomain-like representation of this object
@@ -167,7 +177,7 @@ module PublicSuffix
     #
     # @return [String]
     def subdomain
-      [@trd, @sld, @tld].join(DOT) if subdomain?
+      "#{@trd}.#{@sld}.#{@tld}" if subdomain?
     end
 
     # Checks whether <tt>self</tt> looks like a domain.

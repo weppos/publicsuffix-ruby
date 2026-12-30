@@ -193,6 +193,12 @@ class PublicSuffix::RuleNormalTest < Minitest::Test
     assert_equal %w[example co+m], @klass.build("co+m").decompose("example.co+m")
   end
 
+  def test_decompose_with_utf8_labels
+    assert_equal %w[www.münchen de], @klass.build("de").decompose("www.münchen.de")
+    assert_equal %w[食狮 公司.cn], @klass.build("公司.cn").decompose("食狮.公司.cn")
+    assert_equal [nil, nil], @klass.build("公司.cn").decompose("公司.cn")
+  end
+
 end
 
 
@@ -279,6 +285,12 @@ class PublicSuffix::RuleWildcardTest < Minitest::Test
   def test_decompose_with_a_metacharacter_in_the_value
     assert_equal [nil, nil], @klass.build("*.co+m").decompose("a.b.coom")
     assert_equal %w[a b.co+m], @klass.build("*.co+m").decompose("a.b.co+m")
+  end
+
+  def test_decompose_with_utf8_labels
+    assert_equal %w[www 食狮.ck], @klass.build("*.ck").decompose("www.食狮.ck")
+    assert_equal [nil, nil], @klass.build("*.ck").decompose("食狮.ck")
+    assert_equal %w[www.食狮 tldnotlisted], @klass.build("*").decompose("www.食狮.tldnotlisted")
   end
 
 end
