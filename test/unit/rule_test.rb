@@ -142,6 +142,18 @@ class PublicSuffix::RuleBaseTest < Minitest::Test
   end
 
 
+  def test_match_name_with_trailing_dot
+    [
+      [PublicSuffix::Rule.factory("com"), "example.com.", false],
+      [PublicSuffix::Rule.factory("com"), "example.net.", false],
+      [PublicSuffix::Rule.factory("co.uk"), "example.co.uk.", false],
+      [PublicSuffix::Rule.factory("!example.com"), "foo.example.net.", false],
+    ].each do |rule, input, expected|
+      assert_equal expected, rule.match?(input), format("Expected %p.match?(%p) to be %p", rule.value, input, expected)
+    end
+  end
+
+
   def test_parts
     assert_raises(NotImplementedError) { @klass.new(value: "com").parts }
   end
